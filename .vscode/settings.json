@@ -1,0 +1,16 @@
+{
+  "emeraldwalk.runonsave": {
+    "shell": "cmd.exe",
+    "commands": [
+      {
+        "match": "\\.cpp$",
+        "cmd": "g++ 1.cpp -o 1.exe && echo. && echo Starting execution... && powershell \"$time = Measure-Command { Get-Content input.in | .\\1.exe | Out-File -FilePath output.in -Encoding utf8 }; Add-Content -Path output.in -Value ('Execution time: ' + [math]::Round($time.TotalMilliseconds, 2) + ' ms')\" && echo Execution completed.",
+        "autoShowOutputPanel": "always"
+      }
+    ]
+  },
+  "files.associations": {
+    "iterator": "cpp",
+    "iostream": "cpp"
+  }
+}
